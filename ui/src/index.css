@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- MODERN PALETTE (Vercel/Linear Style) --- */
+  --bg-main: #f8fafc;
+  /* Slate-50 */
+  --bg-glass: rgba(255, 255, 255, 0.65);
+  /* See-through glass */
+  --bg-sidebar: #ffffff;
+  --bg-subtle: #f1f5f9;
+  /* Slate-100 */
+
+  /* Text - Sharp and High Contrast */
+  --text-primary: #0f172a;
+  /* Slate-900 */
+  --text-secondary: #475569;
+  /* Slate-600 */
+  --text-muted: #94a3b8;
+  /* Slate-400 */
+
+  /* Brand Colors */
+  --primary: #6366f1;
+  /* Indigo-500 */
+  --primary-dark: #4f46e5;
+  /* Indigo-600 */
+  --primary-glow: rgba(99, 102, 241, 0.15);
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+  /* Status Colors */
+  --success: #10b981;
+  --success-bg: #d1fae5;
+  --danger: #ef4444;
+  --danger-bg: #fee2e2;
+
+  /* Borders & Shadows */
+  --border: #e2e8f0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 0 4px var(--primary-glow);
+
+  --glass-filter: blur(12px);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow: hidden;
+
+  /* 🔥 THE ENGINEERING GRID BACKGROUND */
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 32px 32px;
+  /* Fade grid at bottom for elegance */
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* --- LAYOUT CONTAINERS --- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  background: transparent;
+  /* Let grid show through */
+}
+
+.main-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 3rem 4rem;
+  /* More breathing room */
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-family: var(--font-main);
+  font-size: 3.5rem;
+  /* Bigger */
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #1e293b 0%, #6366f1 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.04em;
+  /* Tight tracking for modern look */
+}
+
+.header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.workflow-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 4rem;
+}
+
+/* --- THE MODERN CARD (Glassmorphism) --- */
+.step-card {
+  background: var(--bg-glass);
+  border: 1px solid white;
+  /* Subtle highlight */
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+
+  /* The Glass Effect */
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+
+  opacity: 0;
+  transform: translateY(20px) scale(0.99);
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: all 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+.step-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), var(--shadow-card);
+}
+
+.step-card.completed {
+  opacity: 0.6;
+  filter: grayscale(100%);
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+/* --- CARD HEADERS & ICONS --- */
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.agent-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: white;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.agent-icon.completed {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+}
+
+.step-title-group {
+  flex: 1;
+}
+
+.agent-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.step-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* --- SERVICE SELECTION (Grid Layout) --- */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 2 Columns */
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.service-card input {
+  display: none;
+}
+
+/* Hide Radio */
+
+.service-card-content {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.service-card:hover .service-card-content {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card input:checked+.service-card-content {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+/* --- FORMS & INPUTS (The "Linear" Look) --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.form-field input[type="text"],
+.form-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* --- RADIO PILLS (Horizontal Options) --- */
+.radio-group,
+.multiselect-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.radio-group label,
+.multiselect-group label {
+  cursor: pointer;
+  background: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 100px;
+  /* Pill Shape */
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.radio-group label:hover,
+.multiselect-group label:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--bg-subtle);
+}
+
+.radio-group input,
+.multiselect-group input {
+  accent-color: var(--primary);
+  /* Native color override */
+  width: 16px;
+  height: 16px;
+}
+
+/* Style valid/checked state via JS/React logic usually, but CSS hook here: */
+.radio-group input:checked+span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* --- BUTTONS --- */
+.action-button {
+  background: var(--text-primary);
+  /* Black button = Modern */
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.action-button:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 12px var(--primary-glow);
+}
+
+.secondary-button {
+  background: white;
+  color: var(--text-primary);
+  padding: 1rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary-button:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-secondary);
+}
+
+/* --- PLAN STEPS (The List) --- */
+.agent-plan {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.agent-plan-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-steps {
+  list-style: none;
+  padding: 0;
+}
+
+.plan-step {
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--border);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.plan-step:last-child {
+  border-bottom: none;
+}
+
+.plan-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.1rem;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* --- PROMPT SELECTION (3 Cards) --- */
+.prompt-selection-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.prompt-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prompt-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.prompt-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+}
+
+.prompt-card-header {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.prompt-card-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-family: var(--font-main);
+  /* Ensure readability */
+}
+
+/* --- SIDEBAR (The Terminal Vibe) --- */
+.status-panel {
+  width: 340px;
+  background: white;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  /* We'll pad inside */
+}
+
+.status-header {
+  padding: 2rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.status-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.status-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.status-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: var(--bg-main);
+  /* Slight contrast */
+}
+
+.agent-status {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.agent-status.active {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.15);
+}
+
+.agent-status-header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  background: white;
+}
+
+.status-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.agent-status.active .status-icon {
+  background: var(--primary);
+  color: white;
+}
+
+.agent-status.completed .status-icon {
+  background: var(--success);
+  color: white;
+}
+
+.status-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-label.active {
+  color: var(--primary);
+}
+
+.status-label.completed {
+  color: var(--success);
+}
+
+/* LOGS */
+.agent-log-entries {
+  background: #1e293b;
+  /* Dark Terminal Mode */
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.log-entry {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+  color: #94a3b8;
+  /* Slate-400 */
+  display: flex;
+  gap: 8px;
+}
+
+.log-entry.active {
+  color: #a5b4fc;
+  /* Indigo-300 */
+}
+
+.log-entry.completed {
+  color: #86efac;
+  /* Green-300 */
+}
+
+.log-entry::before {
+  content: '>';
+  color: #475569;
+}
+
+/* --- IMAGES --- */
+.image-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.image-result-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 4px solid white;
+}
+
+.image-result-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.image-result-card:hover img {
+  transform: scale(1.05);
+}
+
+/* --- CRITIQUE BOX --- */
+.critique-box {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  color: #991b1b;
+}
+
+.critique-header {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading Spinner */
+.loader-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
